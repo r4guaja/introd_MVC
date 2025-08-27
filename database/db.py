@@ -2,11 +2,12 @@ import psycopg2
 from psycopg2 import sql
 
 class Database:
-    def __init__(self, dbname, user, password, host='localhost', port=5432):
-        self.dbname = dbname
-        self.user = user    
-        self.password = password
-        self.host = host
+    def __init__(self, dbname, user, password, host, port):
+        self.dbname = dbname,
+        self.user = user,
+        self.password = password,
+        self.host = host,
+        self.port = port
     
     def criar_database_se_nao_existe(self):
         try:
@@ -20,22 +21,18 @@ class Database:
             )
             conn.autocommit = True  # Necessário para criar banco de dados
             cursor = conn.cursor()
-            cursor.execute(
-                sql.SQL("SELECT 1 FROM pg_database WHERE datname = %s"),
-                [self.dbname]
-            )
+            cursor.execute("SELECT 1 FROM pg_database WHERE datname = %s" , (self.dbname,))
             exists = cursor.fetchone()
             if not exists:
-                cursor.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(self.dbname))
+                cursor.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(self.dbname)))
                 cursor.close()
                 conn.close()
-
             # Verifica se o banco de dados já existe
-
         except Exception as e:
             print(f"Erro ao criar o banco de dados: {e}")
 
     def connect(self):
+        self.criar_database_se_nao_existe()
         try:
             conn = psycopg2.connect(
                 dbname=self.dbname,

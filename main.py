@@ -1,17 +1,7 @@
-def main():
-    db_config = {
-    "dbname" : "introd_MVC",
-    "user" : "postgres",
-    "password" : "postgres",    
-    "host" : "localhost",
-    "port" : "5432"
-    }
-    
+from views.livro_view import LivroView
 
-    #exemplo de uso
-    livro_controller.create_livro("O Senhor dos Anéis", 1, "J.R.R. Tolkien", 1954, "978-0261102385")
+def main():
+    LivroView.iniciar_login_banco()
 
 if __name__ == "__main__":
     main()
-    #teste
-    
